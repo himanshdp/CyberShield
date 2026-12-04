@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CyberShield{% endblock %}
+
+{% block content %}
+
+<header class="page-head">
+    <div class="eyebrow">Command Center</div>
+    <h1>Welcome back, <span class="gradient-text">{{ session["name"] }}</span></h1>
+    <p class="lead">
+        Your security training overview. Review chapters, run lesson quizzes and
+        track how your knowledge grows over time.
+    </p>
+</header>
+
+<section class="stats">
+    <div class="stat">
+        <div class="stat-value">{{ "%02d"|format(stats.lessons) }}</div>
+        <div class="stat-label">Learning Modules</div>
+    </div>
+    <div class="stat">
+        <div class="stat-value">{{ "%02d"|format(stats.chapters) }}</div>
+        <div class="stat-label">Chapters Available</div>
+    </div>
+    <div class="stat">
+        <div class="stat-value">{{ "%02d"|format(stats.attempted) }}</div>
+        <div class="stat-label">Quizzes Attempted</div>
+    </div>
+    <div class="stat">
+        <div class="stat-value">{{ stats.average }}</div>
+        <div class="stat-label">Average Score</div>
+    </div>
+</section>
+
+<div class="grid-2">
+
+    <div class="card">
+        <div class="badge-row">
+            <span class="badge badge-cyan">Modules</span>
+            <span class="badge">{{ stats.chapters }} chapters</span>
+        </div>
+        <h2>Learning Library</h2>
+        <p>
+            Study cybersecurity in focused chapters covering phishing, password
+            security, malware and core defensive concepts.
+        </p>
+        <div class="module-actions">
+            <a href="{{ url_for('lessons') }}" class="btn">Open Lessons</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="badge-row">
+            <span class="badge badge-purple">Assessments</span>
+            <span class="badge">{{ stats.questions }} questions</span>
+        </div>
+        <h2>Quiz Range</h2>
+        <p>
+            Every lesson has its own quiz. Take them one at a time and compare
+            your scores directly on this dashboard.
+        </p>
+        <div class="module-actions">
+            <a href="{{ url_for('quizzes') }}" class="btn btn-outline">Browse Quizzes</a>
+        </div>
+    </div>
+
+</div>
+
+<h2 class="section-title">Progress by Lesson</h2>
+
+<div class="grid-2">
+
+    {% for lesson in lessons %}
+
+        <div class="card module-card">
+
+            <div class="badge-row">
+                <span class="badge badge-cyan">Module {{ loop.index }}</span>
+                <span class="badge">{{ lesson.chapter_count }} chapters</span>
+                <span class="badge">{{ lesson.question_count }} questions</span>
+            </div>
+
+            <h3>{{ lesson.title }}</h3>
+
+            {% set percent = 0 %}
+            {% if lesson.latest_score is not none and lesson.latest_total %}
+                {% set percent = (lesson.latest_score / lesson.latest_total * 100)|round|int %}
+            {% endif %}
+
+            <div class="progress">
+                <div class="progress-fill" style="width: {{ percent }}%;"></div>
+            </div>
+
+            {% if lesson.latest_score is not none %}
+                <span class="score-text">
+                    Latest score: {{ lesson.latest_score }} / {{ lesson.latest_total }}
+                </span>
+            {% else %}
+                <span class="muted-text">Not attempted yet.</span>
+            {% endif %}
+
+            <div class="module-actions">
+                <a class="btn btn-sm"
+                   href="{{ url_for('quiz', lesson_id=lesson.id) }}">
+                    Take Quiz
+                </a>
+                <a class="btn btn-sm btn-ghost"
+                   href="{{ url_for('lesson', lesson_id=lesson.id) }}">
+                    Review Chapters
+                </a>
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% if legacy_results %}
+    <p class="muted-text" style="margin-top:24px;">
+        Older overall quiz attempts:
+        {% for result in legacy_results %}
+            {{ result.score }}/{{ result.total }}{% if not loop.last %}, {% endif %}
+        {% endfor %}
+    </p>
+{% endif %}
+
+{% endblock %}

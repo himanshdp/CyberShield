@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lesson["title"] }} | CyberShield{% endblock %}
+
+{% block content %}
+
+<header class="page-head">
+    <div class="eyebrow">Module Overview</div>
+    <h1><span class="gradient-text">{{ lesson["title"] }}</span></h1>
+    <p class="lead">
+        {{ chapters|length }} chapters in this module. Work through them in order,
+        then run the lesson quiz to check your understanding.
+    </p>
+</header>
+
+<div class="panel">
+
+    <div class="badge-row">
+        <span class="badge badge-cyan">Lesson Brief</span>
+        <span class="badge">{{ chapters|length }} chapters</span>
+
+        {% if latest_result %}
+            <span class="badge badge-green">
+                Latest score: {{ latest_result["score"] }}/{{ latest_result["total"] }}
+            </span>
+        {% endif %}
+    </div>
+
+    <div class="prose">
+        {% for paragraph in lesson["content"].split('\n') %}
+            <p>{{ paragraph }}</p>
+        {% endfor %}
+    </div>
+
+    <h2 class="section-title">Chapters</h2>
+
+    {% if chapters %}
+        <ol class="chapter-list">
+            {% for chapter in chapters %}
+                <li>
+                    <a href="{{ url_for('chapter', lesson_id=lesson['id'], chapter_id=chapter['id']) }}">
+                        <span>
+                            <span class="chapter-num">{{ "%02d"|format(loop.index) }}</span>
+                            {{ chapter["title"] }}
+                        </span>
+                        <span class="badge badge-cyan">Open →</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ol>
+    {% else %}
+        <p class="muted-text">No chapters have been added to this lesson yet.</p>
+    {% endif %}
+
+    <div class="module-actions">
+        <a class="btn btn-ghost" href="{{ url_for('lessons') }}">← All Lessons</a>
+        <a class="btn btn-success"
+           href="{{ url_for('quiz', lesson_id=lesson['id']) }}">
+            Take Lesson Quiz
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

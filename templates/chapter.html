@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{ chapter["title"] }} | CyberShield{% endblock %}
+
+{% block content %}
+
+<header class="page-head">
+    <div class="eyebrow">
+        Chapter {{ "%02d"|format(chapter_number) }} / {{ "%02d"|format(total_chapters) }}
+    </div>
+    <h1><span class="gradient-text">{{ chapter["title"] }}</span></h1>
+    <p class="lead">{{ lesson["title"] }} · Self-paced reading</p>
+</header>
+
+<div class="panel">
+
+    <div class="badge-row">
+        <span class="badge badge-cyan">{{ lesson["title"] }}</span>
+        <span class="badge badge-purple">
+            {{ chapter_number }} of {{ total_chapters }}
+        </span>
+    </div>
+
+    <div class="prose">
+        {% for paragraph in chapter["content"].split('\n') %}
+            <p>{{ paragraph }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="module-actions">
+        {% if previous_chapter %}
+            <a class="btn btn-sm btn-ghost"
+               href="{{ url_for('chapter', lesson_id=lesson['id'], chapter_id=previous_chapter['id']) }}">
+                ← Previous
+            </a>
+        {% endif %}
+
+        <a class="btn btn-sm btn-ghost"
+           href="{{ url_for('lesson', lesson_id=lesson['id']) }}">
+            All Chapters
+        </a>
+
+        {% if next_chapter %}
+            <a class="btn btn-sm"
+               href="{{ url_for('chapter', lesson_id=lesson['id'], chapter_id=next_chapter['id']) }}">
+                Next Chapter →
+            </a>
+        {% else %}
+            <a class="btn btn-sm btn-success"
+               href="{{ url_for('quiz', lesson_id=lesson['id']) }}">
+                Take Lesson Quiz →
+            </a>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

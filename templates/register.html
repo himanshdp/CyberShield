@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Register | CyberShield{% endblock %}
+{% block main_class %}auth-shell{% endblock %}
+
+{% block content %}
+
+<div class="panel auth-card">
+
+    <div class="auth-head">
+        <div class="brand-mark">🛡</div>
+        <h1 class="auth-title">Create Account</h1>
+        <p class="auth-sub">Join CyberShield and start your security training.</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('register') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <div class="field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Your full name" required>
+        </div>
+
+        <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email"
+                   placeholder="you@example.com" required>
+        </div>
+
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password"
+                   placeholder="At least 8 characters"
+                   minlength="8" required>
+        </div>
+
+        <button type="submit" class="btn" style="width:100%;">
+            Create Account
+        </button>
+    </form>
+
+    <div class="auth-links">
+        <span>
+            Already registered?
+            <a href="{{ url_for('login') }}">Login</a>
+        </span>
+        <a href="{{ url_for('index') }}">← Home</a>
+    </div>
+
+</div>
+
+{% endblock %}

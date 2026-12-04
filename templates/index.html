@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}CyberShield | Cyber Security Awareness{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div>
+        <div class="eyebrow">Cybersecurity Awareness Platform</div>
+
+        <h1>
+            Learn Cybersecurity.<br>
+            <span class="gradient-text">Stay Protected.</span>
+        </h1>
+
+        <p class="lead">
+            CyberShield helps students and everyday internet users understand
+            modern threats, build safer digital habits and practise what they
+            learn through focused chapter-based lessons and quizzes.
+        </p>
+
+        <div class="hero-actions">
+            <a href="{{ url_for('register') }}" class="btn">Start Learning</a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline">Login</a>
+        </div>
+    </div>
+
+    <div class="terminal" aria-hidden="true">
+        <div class="terminal-head">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+
+        <div class="terminal-line">
+            <span class="prompt">&gt;</span>
+            <span>initializing shield protocol...</span>
+        </div>
+        <div class="terminal-line">
+            <span class="prompt">&gt;</span>
+            <span>loading training modules</span>
+            <span class="ok">[OK]</span>
+        </div>
+        <div class="terminal-line">
+            <span class="prompt">&gt;</span>
+            <span>phishing detection</span>
+            <span class="ok">ACTIVE</span>
+        </div>
+        <div class="terminal-line">
+            <span class="prompt">&gt;</span>
+            <span>threat intelligence feed</span>
+            <span class="ok">SYNCED</span>
+        </div>
+        <div class="terminal-line">
+            <span class="prompt">&gt;</span>
+            <span>scanning for weak passwords</span>
+            <span class="warn">4 found</span>
+        </div>
+
+        <div class="shield-core">🛡️</div>
+    </div>
+
+</section>
+
+<section>
+
+    <div class="eyebrow">System Capabilities</div>
+
+    <h2 style="margin: 12px 0 24px;">What You Will Learn</h2>
+
+    <div class="grid-3">
+
+        <div class="card">
+            <div class="feature-icon">🎣</div>
+            <h3>Phishing Awareness</h3>
+            <p>
+                Spot suspicious emails, fake websites and social engineering
+                traps before they steal your information.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="feature-icon">🔐</div>
+            <h3>Password Security</h3>
+            <p>
+                Build strong unique passwords, use a password manager and
+                enable multi-factor authentication.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="feature-icon">🦠</div>
+            <h3>Malware Awareness</h3>
+            <p>
+                Understand viruses, ransomware and safe browsing habits that
+                keep your devices clean.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="feature-icon">📚</div>
+            <h3>Chapter-Based Lessons</h3>
+            <p>
+                Study each topic in short focused chapters instead of one long
+                wall of text.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="feature-icon">🧪</div>
+            <h3>Lesson-Wise Quizzes</h3>
+            <p>
+                Test your knowledge after every lesson and track each score
+                separately on your dashboard.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="feature-icon">📊</div>
+            <h3>Progress Tracking</h3>
+            <p>
+                Monitor your learning path with clear progress indicators and
+                lesson-by-lesson results.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="stats">
+
+    <div class="stat">
+        <div class="stat-value">04</div>
+        <div class="stat-label">Learning Modules</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-value">12</div>
+        <div class="stat-label">Chapters</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-value">12</div>
+        <div class="stat-label">Quiz Questions</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-value">24/7</div>
+        <div class="stat-label">Self-Paced Access</div>
+    </div>
+
+</section>
+
+{% endblock %}
